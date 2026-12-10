@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Consider the ordinary formal power series $A(x)\\in\\mathbb{Q}[[x]]$ with $A(0)=0$ and $[x]A(x)=1$ satisfying",
+      "id": "series-and-normalization",
+      "lean_fragment": "def hannaA377106IsGF (A : PowerSeries ℚ) : Prop :=\n  PowerSeries.constantCoeff A = 0 ∧\n    PowerSeries.coeff 1 A = 1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nA(x)^3 = A\\bigl(x^3 + 9xA(x)^3\\bigr).\n$$",
+      "id": "cubic-substitution",
+      "lean_fragment": "    A ^ 3 = PowerSeries.subst (PowerSeries.X ^ 3 + 9 * PowerSeries.X * A ^ 3) A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All series operations are formal. The inner series in the composition has zero constant term, and $[x]A(x)=1$ is equivalent to $A^\\prime(0)=1$.",
+      "id": "formal-composition-and-derivative",
+      "lean_fragment": "def hannaA377106IsGF (A : PowerSeries ℚ) : Prop :=\n  PowerSeries.constantCoeff A = 0 ∧\n    PowerSeries.coeff 1 A = 1 ∧\n    A ^ 3 = PowerSeries.subst (PowerSeries.X ^ 3 + 9 * PowerSeries.X * A ^ 3) A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that at least one such series exists.",
+      "id": "normalized-existence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  (∃ A, hannaA377106IsGF A) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that at least one such series exists. For every such series and every integer $n\\ge 1$, prove that $a(n)=[x^n]A(x)$ is an integer and that",
+      "id": "positive-degree-integrality",
+      "lean_fragment": "    ∀ A, hannaA377106IsGF A → ∀ n : ℕ, 1 ≤ n →\n      ∃ m : ℤ, PowerSeries.coeff n A = (m : ℚ) ∧ (Odd m ↔ ∃ k : ℕ, n = 2 ^ k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\na(n)\\text{ is odd}\\quad\\Longleftrightarrow\\quad n=2^k\\text{ for some integer }k\\ge 0.\n$$\n\nThe equivalence is Hanna’s conjecture in OEIS A377106. The existence and integrality assertions make explicit the sequence to which it applies.",
+      "id": "odd-iff-power-of-two",
+      "lean_fragment": "    ∀ A, hannaA377106IsGF A → ∀ n : ℕ, 1 ≤ n →\n      ∃ m : ℤ, PowerSeries.coeff n A = (m : ℚ) ∧ (Odd m ↔ ∃ k : ℕ, n = 2 ^ k)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fa0fe4b67843dfba08574e50f9a9bab9028cf396",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target puts the equation over rational formal power series, asserts existence, and includes integrality at every positive degree for every normalized solution. The parity assertion is the original equivalence. The proposed contribution cites the fixed TrureTuring theorem for this full proposition.",
+      "credit": "Paul D. Hanna is credited for the A377106 conjecture in the second COMMENTS line. The AUTHOR field records the entry date of November 8, 2024. TrureTuring is credited separately for the fixed Lean theorem that proves the completed target.",
+      "motivation": "The conjecture predicts every coefficient parity of the normalized cubic generating series from its degree. For an integral solution the entire reduction modulo two is the series supported exactly at powers of two.",
+      "statement": "Consider the ordinary formal power series $A(x)\\in\\mathbb{Q}[[x]]$ with $A(0)=0$ and $[x]A(x)=1$ satisfying\n\n$$\nA(x)^3 = A\\bigl(x^3 + 9xA(x)^3\\bigr).\n$$\n\nProve that at least one such series exists. For every such series and every integer $n\\ge 1$, prove that $a(n)=[x^n]A(x)$ is an integer and that\n\n$$\na(n)\\text{ is odd}\\quad\\Longleftrightarrow\\quad n=2^k\\text{ for some integer }k\\ge 0.\n$$\n\nThe equivalence is Hanna’s conjecture in OEIS A377106. The existence and integrality assertions make explicit the sequence to which it applies.",
+      "title": "Hanna’s parity conjecture for OEIS A377106"
+    },
+    "zh": {
+      "contribution": "冻结命题在有理数形式幂级数上写出方程，要求至少有一个归一化解，并要求每个这样的解在所有正次数处的系数都是整数。奇偶性结论保留原文的双向等价。拟提交的证明引用 TrureTuring 固定版本中覆盖完整命题的定理。",
+      "credit": "OEIS A377106 的 COMMENTS 第二条记载 Paul D. Hanna 的猜想，AUTHOR 栏记录的条目日期是 2024 年 11 月 8 日。覆盖完整冻结命题的 Lean 定理另归功于 TrureTuring。",
+      "motivation": "猜想只凭次数就确定归一化三次生成级数各项系数的奇偶性。对于整系数解，其模二约化恰好只在二的幂次上有非零系数。",
+      "statement": "考虑满足 $A(0)=0$、$[x]A(x)=1$ 以及下式的普通形式幂级数 $A(x)\\in\\mathbb{Q}[[x]]$。\n\n$$\nA(x)^3 = A\\bigl(x^3 + 9xA(x)^3\\bigr).\n$$\n\n证明至少存在一个这样的级数，并证明对每个这样的级数和每个整数 $n\\ge 1$，系数 $a(n)=[x^n]A(x)$ 都是整数，且\n\n$$\na(n)\\text{ 为奇数}\\quad\\Longleftrightarrow\\quad\n\\text{存在整数 }k\\ge 0\\text{ 使得 }n=2^k.\n$$\n\n这个等价关系是 Hanna 在 OEIS A377106 中提出的猜想。存在性与整性断言明确了猜想所涉及的整数数列。",
+      "title": "Hanna 关于 OEIS A377106 的奇偶性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-114056-FB37-oeis-a377106-hanna-parity-reversion",
+  "review_scope": {
+    "boundary_cases": "The offset excludes n = 0, which is handled separately by the zero constant term. At n = 1 the normalized coefficient equals one, and k = 0 gives the required power of two.",
+    "correspondence": {
+      "conclusion": "At least one normalized rational solution exists, and for each normalized solution each positive-degree coefficient is the rational image of an integer that is odd exactly when the degree is a nonnegative power of two.",
+      "correspondence": "The three defining tests are hannaA377106IsGF. The first target conjunct states existence. The second universally binds the solution and a positive natural index. It then binds an integer coefficient witness with a rational cast and the two directions of the source equivalence.",
+      "definitions": "A is an ordinary formal power series over the rationals. Its coefficients are ordinary monomial coefficients. The third conjunct of hannaA377106IsGF substitutes X cubed plus 9 times X times A cubed into A. The predicate Odd is applied to the integer representing the rational coefficient.",
+      "hypotheses": "A has constant coefficient zero, degree-one coefficient one, and satisfies the displayed cubic identity. The coefficient quantifier is restricted to n at least one. The inner argument has zero constant term, which follows from its displayed factors.",
+      "reviewer": "site-review-1Ti7D9neE8JdfyDGN8F2RmVCMmjKw_Ig_ZCh2k2kM8k",
+      "scope": "The coefficient is fixed at 9. The Catalan comparison, the ninth-power identity, and the series reversion and numerical examples are outside this conjecture. The archived related prime-substitution, Somos, and odd-parameter family statements retain their separate scope.",
+      "source_statement": "OEIS A377106, archived HTML line 202, says “Conjecture: a(n) is odd iff n = 2^k for some k >= 0.” The heading at line 131 supplies the normalized equation. OFFSET and FORMULA at lines 184 and 243–245 identify the positive-index ordinary generating series."
+    },
+    "dependencies": "The frozen target imports Mathlib only. Its substitution is formal at an inner series of zero constant term. The separate candidate proof cites the pinned TrureTuring result whose claim matches the frozen statement after unfolding the two predicates and propositions.",
+    "domains": "PowerSeries ℚ models ordinary rational formal series, ℤ models the integral coefficient witnesses, and ℕ represents both the positive indices after imposing 1 ≤ n and the nonnegative exponents.",
+    "nonvacuity": "The target explicitly demands existence of a normalized rational solution. Integrality and parity are then demanded at every positive index of each such solution, including index one.",
+    "preparer": "site-publication-fa0fe4b67843dfba08574e50f9a9bab9028cf396",
+    "reviewer": "site-review-1Ti7D9neE8JdfyDGN8F2RmVCMmjKw_Ig_ZCh2k2kM8k",
+    "source_sha256": "a7e93cbcf35738d2f6824b41a9609e740d484ea37b69fe4aece4ea44e9e369f6",
+    "target_digest": "774744d93255a2ff06d9342f44b5d78b0b6cbe67f4cb93a74a870a44578e9109"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "A377106, COMMENTS, second line (archived HTML line 202), “Conjecture: a(n) is odd iff n = 2^k for some k >= 0.” The heading gives the normalization, FORMULA (1) the equation, and OFFSET the initial index 1.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna stated the parity conjecture in A377106. TrureTuring proves the full target in D5.S1.Recurrence.Invariants.HannaA377106ParityReversion.result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "fa0fe4b67843dfba08574e50f9a9bab9028cf396",
+    "sha256": "a7e93cbcf35738d2f6824b41a9609e740d484ea37b69fe4aece4ea44e9e369f6"
+  },
+  "source_digest": "a7e93cbcf35738d2f6824b41a9609e740d484ea37b69fe4aece4ea44e9e369f6",
+  "sources": {
+    "README.md": {
+      "sha256": "a7e93cbcf35738d2f6824b41a9609e740d484ea37b69fe4aece4ea44e9e369f6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Normalization and cubic substitution from OEIS A377106. -/\ndef hannaA377106IsGF (A : PowerSeries ℚ) : Prop :=\n  PowerSeries.constantCoeff A = 0 ∧\n    PowerSeries.coeff 1 A = 1 ∧\n    A ^ 3 = PowerSeries.subst (PowerSeries.X ^ 3 + 9 * PowerSeries.X * A ^ 3) A\n\n/-- Existence, integrality and the parity conjecture at every positive index. -/\ndef wishpool_target_prop : Prop :=\n  (∃ A, hannaA377106IsGF A) ∧\n    ∀ A, hannaA377106IsGF A → ∀ n : ℕ, 1 ≤ n →\n      ∃ m : ℤ, PowerSeries.coeff n A = (m : ℚ) ∧ (Odd m ↔ ∃ k : ℕ, n = 2 ^ k)\n",
+    "state": "preparing",
+    "target_digest": "774744d93255a2ff06d9342f44b5d78b0b6cbe67f4cb93a74a870a44578e9109"
+  },
+  "target_id": "proposition"
+}
