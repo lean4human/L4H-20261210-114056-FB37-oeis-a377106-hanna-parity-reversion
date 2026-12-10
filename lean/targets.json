@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-114056-FB37-oeis-a377106-hanna-parity-reversion",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Consider the ordinary formal power series $A(x)\\in\\mathbb{Q}[[x]]$ with $A(0)=0$ and $[x]A(x)=1$ satisfying\n\n$$\nA(x)^3 = A\\bigl(x^3 + 9xA(x)^3\\bigr).\n$$\n\nProve that at least one such series exists. For every such series and every integer $n\\ge 1$, prove that $a(n)=[x^n]A(x)$ is an integer and that\n\n$$\na(n)\\text{ is odd}\\quad\\Longleftrightarrow\\quad n=2^k\\text{ for some integer }k\\ge 0.\n$$\n\nThe equivalence is Hanna’s conjecture in OEIS A377106. The existence and integrality assertions make explicit the sequence to which it applies.",
+          "title": "Hanna’s parity conjecture for OEIS A377106",
+          "value": "The conjecture determines all coefficient parities from the index. Equivalently, the integral series reduces modulo $2$ to $\\sum_{k\\ge 0}x^{2^k}$."
+        },
+        "zh": {
+          "statement": "考虑满足 $A(0)=0$、$[x]A(x)=1$ 以及下式的普通形式幂级数 $A(x)\\in\\mathbb{Q}[[x]]$。\n\n$$\nA(x)^3 = A\\bigl(x^3 + 9xA(x)^3\\bigr).\n$$\n\n证明至少存在一个这样的级数，并证明对每个这样的级数和每个整数 $n\\ge 1$，系数 $a(n)=[x^n]A(x)$ 都是整数，且\n\n$$\na(n)\\text{ 为奇数}\\quad\\Longleftrightarrow\\quad\n\\text{存在整数 }k\\ge 0\\text{ 使得 }n=2^k.\n$$\n\n这个等价关系是 Hanna 在 OEIS A377106 中提出的猜想。存在性与整性断言明确了猜想所涉及的整数数列。",
+          "title": "Hanna 关于 OEIS A377106 的奇偶性猜想",
+          "value": "这条猜想仅凭下标就确定了所有系数的奇偶性。等价地，将整系数级数模 $2$ 约化，所得级数为 $\\sum_{k\\ge 0}x^{2^k}$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "A377106, COMMENTS, second line (archived HTML line 202), “Conjecture: a(n) is odd iff n = 2^k for some k >= 0.” The heading gives the normalization, FORMULA (1) the equation, and OFFSET the initial index 1.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna stated the parity conjecture in A377106. TrureTuring proves the full target in D5.S1.Recurrence.Invariants.HannaA377106ParityReversion.result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "revision": "fa0fe4b67843dfba08574e50f9a9bab9028cf396",
+        "sha256": "a7e93cbcf35738d2f6824b41a9609e740d484ea37b69fe4aece4ea44e9e369f6"
+      },
+      "state": "preparing",
+      "target_digest": "774744d93255a2ff06d9342f44b5d78b0b6cbe67f4cb93a74a870a44578e9109"
+    }
+  }
 }
