@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Degree zero is fixed to zero, and degree one is fixed to one. Thus coefficient indexing starts as specified in the entry.",
+      "clause": "series-and-normalization",
+      "conclusion": "These conditions select the normalized solution class to which all subsequent obligations apply.",
+      "definitions": "PowerSeries ℚ realizes the ordinary formal series ring. The constant coefficient and degree-one coefficient are A(0) and [x]A(x).",
+      "dependencies": "Mathlib constantCoeff and coeff 1 give the displayed normalizations on rational formal series.",
+      "hypotheses": "The target uses A(0) = 0 and [x]A(x) = 1. The latter is equivalent to the formal derivative condition A′(0) = 1 in the entry heading.",
+      "nonvacuity": "The existence conjunct requires at least one member of this normalized class satisfying the cubic equation.",
+      "quantifiers": "The helper accepts a rational formal series A. It governs the existential solution and every series in the universal assertion.",
+      "scope_and_credit": "The normalization comes from Hanna’s A377106 heading, and the rational domain is the explicit convention used in the TrureTuring archive.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inner series has no constant term because both summands contain X. At degree zero the normalized outer series also vanishes.",
+      "clause": "cubic-substitution",
+      "conclusion": "The equality has A cubed on the left and A evaluated by substitution at the displayed inner series on the right.",
+      "definitions": "X is the formal variable. The outer series in PowerSeries.subst is A, and its inner argument is X cubed plus 9 times X times A cubed.",
+      "dependencies": "Mathlib formal power series multiplication, powers and substitution supply each operation in the heading and FORMULA (1).",
+      "hypotheses": "The source and Lean match on the same cubic powers, fixed coefficient 9, and order of the factors. The two normalizations are the other conjuncts.",
+      "nonvacuity": "The equation contributes to the existence obligation for a normalized solution, and applies to every solution used in the parity assertion.",
+      "quantifiers": "Every series in the defined class satisfies the same formal series equality. Degrees enter through equality of formal series.",
+      "scope_and_credit": "Hanna’s heading and FORMULA (1) use 9. The Catalan comparison in COMMENTS has coefficient 3 and describes a different identity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero the inner argument vanishes. Evaluating the formal derivative at zero picks out exactly the linear coefficient.",
+      "clause": "formal-composition-and-derivative",
+      "conclusion": "Lean encodes the derivative normalization directly as coeff 1 A = 1 and implements the equation by formal substitution.",
+      "definitions": "The term A′(0) denotes the constant coefficient of the formal derivative, which is exactly the degree-one coefficient of A.",
+      "dependencies": "The formal-series operations and coefficient maps are in Mathlib. The rational coefficient ring supports the ordinary derivative interpretation.",
+      "hypotheses": "The inner constant coefficient vanishes from the factors X cubed and X. No separate convergence or regularity hypothesis is required.",
+      "nonvacuity": "Formal substitution is defined at this inner argument for any A of the required domain, and existence is separately asserted for the equation.",
+      "quantifiers": "For any series under discussion the formal interpretation is the same, and the inner expression has zero constant coefficient.",
+      "scope_and_credit": "The README spells out the formal interpretation of the A377106 heading, where Hanna writes A′(0)=1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A witness has the prescribed degree-zero and degree-one coefficients, so the zero series cannot witness existence.",
+      "clause": "normalized-existence",
+      "conclusion": "The frozen proposition requires at least one solution. The separate universal statement then covers all such solutions.",
+      "definitions": "A witness is a series satisfying the constant and degree-one normalizations together with the fixed cubic identity.",
+      "dependencies": "The existence proposition depends on the local normalization and substitution predicate. The fixed upstream claim has the same existential conjunct.",
+      "hypotheses": "The witness must satisfy all three conjuncts of the helper without any additional assumption supplied by the reader.",
+      "nonvacuity": "This conjunct makes the subsequent universal assertion substantive by explicitly ruling out an empty normalized solution class.",
+      "quantifiers": "The first conjunct is an existential quantifier over rational formal series, with the domain inferred from hannaA377106IsGF.",
+      "scope_and_credit": "The entry presents a generating series. The README and fixed archive explicitly require existence in the formalized scope, and Hanna’s quoted conjecture is the parity equivalence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive bound includes n = 1, where m must be 1. The n = 0 coefficient is prescribed separately by normalization.",
+      "clause": "positive-degree-integrality",
+      "conclusion": "Every positive-degree rational coefficient is integral. The integer whose cast equals that coefficient is also the integer tested for oddness.",
+      "definitions": "The equation coeff n A = (m : ℚ) expresses integrality of the ordinary coefficient using the injective integer-to-rational cast.",
+      "dependencies": "Mathlib supplies coefficient extraction and the integer cast into ℚ. Cast injectivity ensures that the coefficient determines its parity witness.",
+      "hypotheses": "The same normalized cubic equation and positive index bound govern each coefficient. The integrality statement adds no hypothesis on m.",
+      "nonvacuity": "An existing normalized solution is required by the first conjunct, and there is at least one eligible degree, namely n = 1.",
+      "quantifiers": "For every normalized rational solution and each natural index n with 1 ≤ n, a possibly index-dependent integer m must witness the coefficient.",
+      "scope_and_credit": "The OEIS expansion uses integer sequence coefficients. The frozen README and archive make integrality an explicit obligation supporting Hanna’s parity conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The exponent k = 0 yields degree one and agrees with its normalized odd coefficient. The source offset and Lean guard exclude degree zero.",
+      "clause": "odd-iff-power-of-two",
+      "conclusion": "Both directions are present. An odd coefficient forces the degree to be a power of two, and at every such degree the coefficient is odd.",
+      "definitions": "Odd m is integer oddness. The Lean right side n = 2 ^ k uses the same index and a natural exponent, corresponding exactly to an integer k ≥ 0.",
+      "dependencies": "Odd is Mathlib’s integer parity predicate, and natural exponentiation implements the dyadic indices. The fixed TrureTuring claim includes the same biconditional.",
+      "hypotheses": "The equivalence is under the normalized cubic identity at coefficient 9 and the positive-index bound. The cast equality identifies m with the relevant coefficient.",
+      "nonvacuity": "There is at least one normalized solution, and degree one realizes a power-of-two index. The equivalence applies at all remaining positive degrees as well.",
+      "quantifiers": "For every normalized solution and positive degree n, the parity equivalence uses an existential exponent k in the natural numbers.",
+      "scope_and_credit": "The equivalence is attributed to Paul D. Hanna, A377106 COMMENTS at archived HTML line 202. The proof of the frozen full target is credited separately to TrureTuring.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "59ace6070c2c5c12e2559cb8bdf9181404bb6a7a913f8cf4598b4bf1329ffa0e",
+  "repository": "lean4human/L4H-20261210-114056-FB37-oeis-a377106-hanna-parity-reversion",
+  "reviewer_operation": "site-review-1Ti7D9neE8JdfyDGN8F2RmVCMmjKw_Ig_ZCh2k2kM8k",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The archived A377106 heading at line 131 and FORMULA (1) at line 245 fix the normalized cubic equation. OFFSET at line 184 and the expansion at line 243 fix positive degrees and ordinary coefficient extraction. COMMENTS at line 202 states the odd-if-and-only-if dyadic conjecture. The frozen README explicitly distinguishes that equivalence from its existence and integrality obligations, which make the sequence and parity well-defined and match the pinned archive and Lean claim. The Catalan comparison, ninth-power formula, examples and cross-reference supply no additional question for this target. The linked prime and Somos conjectures and the archive’s general odd parameter result have separate source coordinates.",
+  "source_digest": "a7e93cbcf35738d2f6824b41a9609e740d484ea37b69fe4aece4ea44e9e369f6",
+  "target_id": "proposition"
+}

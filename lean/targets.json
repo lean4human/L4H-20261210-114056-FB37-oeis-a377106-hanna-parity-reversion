@@ -24,6 +24,30 @@
           "value": "这条猜想仅凭下标就确定了所有系数的奇偶性。等价地，将整系数级数模 $2$ 约化，所得级数为 $\\sum_{k\\ge 0}x^{2^k}$。"
         }
       },
+      "review": {
+        "boundary_cases": "The offset excludes n = 0, which is handled separately by the zero constant term. At n = 1 the normalized coefficient equals one, and k = 0 gives the required power of two.",
+        "correspondence": {
+          "conclusion": "At least one normalized rational solution exists, and for each normalized solution each positive-degree coefficient is the rational image of an integer that is odd exactly when the degree is a nonnegative power of two.",
+          "correspondence": "The three defining tests are hannaA377106IsGF. The first target conjunct states existence. The second universally binds the solution and a positive natural index. It then binds an integer coefficient witness with a rational cast and the two directions of the source equivalence.",
+          "definitions": "A is an ordinary formal power series over the rationals. Its coefficients are ordinary monomial coefficients. The third conjunct of hannaA377106IsGF substitutes X cubed plus 9 times X times A cubed into A. The predicate Odd is applied to the integer representing the rational coefficient.",
+          "hypotheses": "A has constant coefficient zero, degree-one coefficient one, and satisfies the displayed cubic identity. The coefficient quantifier is restricted to n at least one. The inner argument has zero constant term, which follows from its displayed factors.",
+          "reviewer": "site-review-1Ti7D9neE8JdfyDGN8F2RmVCMmjKw_Ig_ZCh2k2kM8k",
+          "scope": "The coefficient is fixed at 9. The Catalan comparison, the ninth-power identity, and the series reversion and numerical examples are outside this conjecture. The archived related prime-substitution, Somos, and odd-parameter family statements retain their separate scope.",
+          "source_statement": "OEIS A377106, archived HTML line 202, says “Conjecture: a(n) is odd iff n = 2^k for some k >= 0.” The heading at line 131 supplies the normalized equation. OFFSET and FORMULA at lines 184 and 243–245 identify the positive-index ordinary generating series."
+        },
+        "dependencies": "The frozen target imports Mathlib only. Its substitution is formal at an inner series of zero constant term. The separate candidate proof cites the pinned TrureTuring result whose claim matches the frozen statement after unfolding the two predicates and propositions.",
+        "domains": "PowerSeries ℚ models ordinary rational formal series, ℤ models the integral coefficient witnesses, and ℕ represents both the positive indices after imposing 1 ≤ n and the nonnegative exponents.",
+        "evidence": {
+          "audit_sha256": "a3f484ff9d2eeb2ac8ecf1f43f5addffa5fc51502032260b07c8c0996123232d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "59ace6070c2c5c12e2559cb8bdf9181404bb6a7a913f8cf4598b4bf1329ffa0e"
+        },
+        "nonvacuity": "The target explicitly demands existence of a normalized rational solution. Integrality and parity are then demanded at every positive index of each such solution, including index one.",
+        "preparer": "site-publication-fa0fe4b67843dfba08574e50f9a9bab9028cf396",
+        "reviewer": "site-review-1Ti7D9neE8JdfyDGN8F2RmVCMmjKw_Ig_ZCh2k2kM8k",
+        "source_sha256": "a7e93cbcf35738d2f6824b41a9609e740d484ea37b69fe4aece4ea44e9e369f6",
+        "target_digest": "774744d93255a2ff06d9342f44b5d78b0b6cbe67f4cb93a74a870a44578e9109"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "fa0fe4b67843dfba08574e50f9a9bab9028cf396",
         "sha256": "a7e93cbcf35738d2f6824b41a9609e740d484ea37b69fe4aece4ea44e9e369f6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "774744d93255a2ff06d9342f44b5d78b0b6cbe67f4cb93a74a870a44578e9109"
     }
   }
